@@ -4186,6 +4186,20 @@ function renderMapList(){
     '<div class="banner-note">🗺 <b>玩法</b>：所有关卡都已开放，点地图上任意宝箱即可闯关 → 答完本关题目即通关 → 自动获得本关勋章。'+
     '已通关的也能重玩，但同一关只发一枚勋章。</div>';
   mpFixOverlaps();
+  /* 打开学科地图时自动定位到第一个未完成关卡（红色定位针），免去在长地图上手动翻找 */
+  focusNextLevel(next);
+}
+/* 把第一个未完成关卡滚到视口中部；全部通关则回到起点。用 rAF 等布局稳定后再定位 */
+function focusNextLevel(next){
+  requestAnimationFrame(function(){
+    if(tab!=='map')return;                       /* 渲染期间可能已切走，避免误滚 */
+    var sc=document.querySelector('#viewMap .mp-scene');if(!sc)return;
+    var target=next>=0?sc.querySelector('.mp-node.next'):null;
+    if(!target){window.scrollTo({top:0,behavior:'auto'});return;}
+    var r=target.getBoundingClientRect();
+    var y=window.scrollY+r.top-Math.max(88,window.innerHeight*0.36);
+    window.scrollTo({top:Math.max(0,y),behavior:'auto'});
+  });
 }
 /* ================= 场景化答题组件：退出 / 进度 / 提示 + 线索手札 + 大选项 + 检查 =================
    参考多邻国式练习：顶部三栏控制条 → 居中题干横幅 → 线索卡与横排大选项
@@ -4667,7 +4681,9 @@ function go(t){
   document.querySelectorAll('.nav-in button').forEach(function(b){
     var on=b.dataset.tab===t||((t==='map'||t==='checkin'||t==='bank'||t==='practice')&&b.dataset.tab==='home');
     b.classList.toggle('on',on);});
-  render();window.scrollTo({top:0});
+  render();
+  /* 学习地图由 focusNextLevel 自行定位到未完成关卡，其余页面回到顶部 */
+  if(t!=='map')window.scrollTo({top:0});
 }
 function goHome(){
   /* 分层返回：先退出正在进行的关卡 / 训练，再回到 3 科课程 */
