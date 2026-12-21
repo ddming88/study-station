@@ -1,7 +1,7 @@
 /* 我是学霸 · Service Worker
    策略：静态资源「缓存优先」，保证离线可用；HTML 走「网络优先」，
    让新版本发布后能及时更新，同时断网时回退到缓存的旧页面。 */
-var CACHE = 'xueba-v12';
+var CACHE = 'xueba-v13';
 var SHELL = [
   './', './index.html', './curriculum.js', './workbuddy-cloud-sdk.js', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-maskable.png'

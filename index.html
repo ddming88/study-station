@@ -99,12 +99,20 @@
   .tile .meta{font-size:10.5px;opacity:.92;margin-top:2px}
   .tile .bar{height:5px;border-radius:9px;background:rgba(255,255,255,.28);margin-top:10px;overflow:hidden}
   .tile .bar>i{display:block;height:100%;background:#fff;border-radius:9px;transition:width .4s}
+  /* 学习概览三卡：主题色区分 + 图标徽章 + 顶部色条，让三张卡各有性格、不再是三个一样的白块 */
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .stat{padding:13px 6px 12px;text-align:center;border-radius:19px;background:var(--card);
-    border:2px solid var(--line2);box-shadow:0 3px 0 var(--line2)}
-  .stat .em{font-size:22px;line-height:1;display:block}
-  .stat .n{font-size:23px;font-weight:900;color:var(--primary-d);line-height:1;margin-top:3px}
-  .stat .l{font-size:11px;color:var(--muted);margin-top:4px;font-weight:800}
+  .stat{--sc:var(--en);--sc-d:#1f6f52;--sc-bg:#e4f5ee;--sc-line:#bfe4d2;
+    position:relative;overflow:hidden;padding:14px 5px 12px;text-align:center;border-radius:20px;
+    background:linear-gradient(165deg,#fff 28%,var(--sc-bg));
+    border:2px solid var(--sc-line);box-shadow:0 3px 0 var(--sc-line)}
+  .stat:nth-child(2){--sc:#e0a020;--sc-d:#9a6110;--sc-bg:#fff6dc;--sc-line:#f2dfa8}
+  .stat:nth-child(3){--sc:#d75a45;--sc-d:#b23b28;--sc-bg:#fdeee9;--sc-line:#f3cec4}
+  .stat:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--sc)}
+  .stat .em{position:relative;display:inline-flex;align-items:center;justify-content:center;
+    width:36px;height:36px;border-radius:50%;background:var(--sc-bg);font-size:19px;line-height:1;
+    box-shadow:inset 0 -2px 0 rgba(0,0,0,.04)}
+  .stat .n{position:relative;font-size:24px;font-weight:900;color:var(--sc-d);line-height:1;margin-top:6px}
+  .stat .l{position:relative;font-size:11px;color:var(--ink2);margin-top:4px;font-weight:800}
   .task{display:flex;align-items:center;gap:12px;padding:14px}
   .task+.task{border-top:1px solid var(--line2)}
   .task .ti{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
@@ -1260,10 +1268,10 @@
   .course .c-go{width:34px;height:34px;font-size:22px}
   .course .c-go:before{font-size:24px}
   .banner-note{font-size:15px;padding:14px 16px;line-height:1.7}
-  .stat{padding:15px 6px}
-  .stat .em{font-size:26px}
+  .stat{padding:16px 5px 13px}
+  .stat .em{width:42px;height:42px;font-size:24px}
   .stat .n{font-size:30px}
-  .stat .l{font-size:15px}
+  .stat .l{font-size:12px}
   .mini-link{padding:14px;border-radius:19px}
   .mini-link .ml{font-size:26px}
   .hub-tile{padding:17px 16px;min-height:124px}
