@@ -639,14 +639,16 @@
   .course .c-go{width:34px;height:34px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;
     background:var(--soft);border:1px solid var(--line);color:var(--primary);font-size:0;font-weight:900}
   .course .c-go:before{content:"›";font-size:21px;line-height:1}
-  /* 百宝箱工具格 */
+  /* 百宝箱工具格：图标与文本列顶端对齐，标题/副标题行高固定，避免长短不一导致的高低错位 */
   .mini-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
-  .mini-link{display:flex;align-items:center;gap:10px;padding:11px;border-radius:17px;background:var(--card);
+  .mini-link{display:flex;align-items:flex-start;gap:10px;padding:11px;border-radius:17px;background:var(--card);
     border:2px solid var(--line2);box-shadow:0 3px 0 var(--line2);text-align:left;font-size:12px;font-weight:900;
     transition:transform .14s,box-shadow .14s}
   .mini-link:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line2)}
-  .mini-link .ml{font-size:22px;flex-shrink:0}
-  .mini-link small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;margin-top:1px}
+  .mini-link .ml{font-size:22px;flex-shrink:0;line-height:1.15}
+  .mini-link .ml-body{display:flex;flex-direction:column;justify-content:flex-start;min-width:0;flex:1}
+  .mini-link .ml-t{display:block;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mini-link .ml-d{display:block;font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.35;margin-top:3px}
 
   /* 学习地图 */
   .map-hero{border-radius:16px;padding:10px 14px 11px;color:#fff;position:relative;overflow:hidden;
@@ -1262,9 +1264,8 @@
   .stat .em{font-size:26px}
   .stat .n{font-size:30px}
   .stat .l{font-size:15px}
-  .mini-link{font-size:17px;padding:14px;border-radius:19px}
+  .mini-link{padding:14px;border-radius:19px}
   .mini-link .ml{font-size:26px}
-  .mini-link small{font-size:14px;line-height:1.5}
   .hub-tile{padding:17px 16px;min-height:124px}
   .hub-ic{width:48px;height:48px;font-size:26px}
   .hub-nm{font-size:19px}
@@ -4758,7 +4759,7 @@ function renderHome(){
     ['me','📊','学习档案','进度 · 备份 · 日历']
   ].map(function(x){
     return '<button class="mini-link" data-hub="'+x[0]+'"><span class="ml">'+x[1]+'</span>'+
-      '<span>'+x[2]+'<small>'+x[3]+'</small></span></button>';
+      '<span class="ml-body"><span class="ml-t">'+x[2]+'</span><span class="ml-d">'+x[3]+'</span></span></button>';
   }).join('');
   $('viewHome').innerHTML=
     '<div class="clock-line" style="margin:2px 4px 0"><span class="dot"></span><span id="clockTxt">'+clockText()+'</span>'+
