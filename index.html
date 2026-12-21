@@ -100,10 +100,10 @@
   .tile .bar{height:5px;border-radius:9px;background:rgba(255,255,255,.28);margin-top:10px;overflow:hidden}
   .tile .bar>i{display:block;height:100%;background:#fff;border-radius:9px;transition:width .4s}
   /* 学习概览三卡：主题色区分 + 图标徽章 + 顶部色条，让三张卡各有性格、不再是三个一样的白块 */
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .stat{--sc:var(--en);--sc-d:#1f6f52;--sc-bg:#e4f5ee;--sc-line:#bfe4d2;
     position:relative;overflow:hidden;padding:14px 5px 12px;text-align:center;border-radius:20px;
-    background:linear-gradient(165deg,#fff 28%,var(--sc-bg));
+    background:linear-gradient(155deg,var(--sc-bg) 0%,var(--sc-bg) 62%,#fff 145%);
     border:2px solid var(--sc-line);box-shadow:0 3px 0 var(--sc-line)}
   .stat:nth-child(2){--sc:#e0a020;--sc-d:#9a6110;--sc-bg:#fff6dc;--sc-line:#f2dfa8}
   .stat:nth-child(3){--sc:#d75a45;--sc-d:#b23b28;--sc-bg:#fdeee9;--sc-line:#f3cec4}
