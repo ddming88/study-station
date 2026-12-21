@@ -99,14 +99,15 @@
   .tile .meta{font-size:10.5px;opacity:.92;margin-top:2px}
   .tile .bar{height:5px;border-radius:9px;background:rgba(255,255,255,.28);margin-top:10px;overflow:hidden}
   .tile .bar>i{display:block;height:100%;background:#fff;border-radius:9px;transition:width .4s}
-  /* 学习概览三卡：主题色区分 + 图标徽章 + 顶部色条，让三张卡各有性格、不再是三个一样的白块 */
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  /* 学习概览三卡：三格连成一个完整面板，格子间无白色缝隙，仅用细分隔线区分；主题色顶条连成彩虹带 */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+    border-radius:20px;overflow:hidden;border:2px solid var(--line2);box-shadow:0 3px 0 var(--line2)}
   .stat{--sc:var(--en);--sc-d:#1f6f52;--sc-bg:#e4f5ee;--sc-line:#bfe4d2;
-    position:relative;overflow:hidden;padding:14px 5px 12px;text-align:center;border-radius:20px;
-    background:linear-gradient(155deg,var(--sc-bg) 0%,var(--sc-bg) 62%,#fff 145%);
-    border:2px solid var(--sc-line);box-shadow:0 3px 0 var(--sc-line)}
+    position:relative;overflow:hidden;padding:14px 5px 12px;text-align:center;
+    background:linear-gradient(155deg,var(--sc-bg) 0%,var(--sc-bg) 62%,#fff 145%)}
   .stat:nth-child(2){--sc:#e0a020;--sc-d:#9a6110;--sc-bg:#fff6dc;--sc-line:#f2dfa8}
   .stat:nth-child(3){--sc:#d75a45;--sc-d:#b23b28;--sc-bg:#fdeee9;--sc-line:#f3cec4}
+  .stat+.stat{border-left:2px solid var(--line2)}
   .stat:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--sc)}
   .stat .em{position:relative;display:inline-flex;align-items:center;justify-content:center;
     width:36px;height:36px;border-radius:50%;background:var(--sc-bg);font-size:19px;line-height:1;
